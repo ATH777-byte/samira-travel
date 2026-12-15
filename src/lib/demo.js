@@ -105,7 +105,10 @@ export const demoApi = {
   auth: {
     async getUser() { return JSON.parse(localStorage.getItem('umroh_demo_user') || 'null') },
     async signIn(email, password) {
-      if (email === 'admin@demo.id' && password === 'demo1234') {
+      // Kata sandi tidak disimpan di kode: hanya hash (SHA-256) dari "email|sandi|garam".
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${String(email).trim().toLowerCase()}|${password}|umroh-demo`))
+      const hex = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('')
+      if (hex === '4772241493d57ed8ddbe3bca500644acd12e30ffe8401873e6f8f3e0b3c0c9ba') {
         const u = { email }
         localStorage.setItem('umroh_demo_user', JSON.stringify(u))
         return u

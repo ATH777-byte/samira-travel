@@ -15,7 +15,7 @@ npm run dev
 ```
 
 Tanpa file `.env`, web berjalan dalam mode demo dengan data contoh yang tersimpan di browser.
-Masuk ke `/admin` dengan `admin@demo.id` dan kata sandi `demo1234`.
+Panel `/admin` selalu meminta login. Di mode demo, akun login ditetapkan pemilik web (disimpan sebagai hash di `src/lib/demo.js`). Untuk penggunaan sungguhan, buat akun di Supabase (lihat bawah).
 
 ## Pasang dengan database sungguhan
 

@@ -11,15 +11,28 @@ const TABS = [
   { to: '/admin/pengaturan', label: 'Pengaturan' }
 ]
 
+const GUARD = 'umroh_login_guard'
+const readGuard = () => { try { return JSON.parse(localStorage.getItem(GUARD) || '{}') } catch { return {} } }
+
 function Login({ onDone }) {
-  const [email, setEmail] = useState(api.mode === 'demo' ? 'admin@demo.id' : '')
-  const [password, setPassword] = useState(api.mode === 'demo' ? 'demo1234' : '')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
   async function submit(e) {
     e.preventDefault()
+    const { until = 0, n = 0 } = readGuard()
+    if (until > Date.now()) return setErr(`Terlalu banyak percobaan. Coba lagi dalam ${Math.ceil((until - Date.now()) / 1000)} detik.`)
     setBusy(true); setErr('')
-    try { onDone(await api.auth.signIn(email.trim(), password)) } catch (x) { setErr(x.message) }
+    try {
+      const u = await api.auth.signIn(email.trim(), password)
+      localStorage.removeItem(GUARD)
+      onDone(u)
+    } catch (x) {
+      const k = n + 1 // 5 kali gagal: dikunci, makin lama setiap gagal berikutnya (maks 15 menit)
+      localStorage.setItem(GUARD, JSON.stringify({ n: k, until: k >= 5 ? Date.now() + Math.min(900_000, 30_000 * 2 ** (k - 5)) : 0 }))
+      setErr(x.message)
+    }
     setBusy(false)
   }
   return (
@@ -27,7 +40,7 @@ function Login({ onDone }) {
       <form onSubmit={submit} className="login-card">
         <span className="brand-mark"><Logo size={40} /></span>
         <h1>Masuk panel operasional</h1>
-        {api.mode === 'demo' && <p className="notice">Mode demo: data hanya tersimpan di browser ini. Email dan kata sandi sudah terisi.</p>}
+        {api.mode === 'demo' && <p className="notice">Mode demo: data hanya tersimpan di browser ini dan belum terhubung ke database.</p>}
         <label className="field"><span>Email</span><input type="email" value={email} onChange={e => setEmail(e.target.value)} autoComplete="username" required /></label>
         <label className="field"><span>Kata sandi</span><input type="password" value={password} onChange={e => setPassword(e.target.value)} autoComplete="current-password" required /></label>
         {err && <p className="form-err" role="alert">{err}</p>}
@@ -42,6 +55,15 @@ export default function AdminLayout() {
   const { settings } = useSettings()
   const [user, setUser] = useState(undefined)
   useEffect(() => { api.auth.getUser().then(setUser).catch(() => setUser(null)) }, [])
+  useEffect(() => { // keluar otomatis setelah 30 menit tanpa aktivitas (komputer bersama tim)
+    if (!user) return
+    let last = Date.now()
+    const bump = () => { last = Date.now() }
+    const ev = ['pointerdown', 'keydown', 'scroll']
+    ev.forEach(e => window.addEventListener(e, bump, { passive: true }))
+    const t = setInterval(() => { if (Date.now() - last > 1_800_000) api.auth.signOut().finally(() => setUser(null)) }, 20_000)
+    return () => { ev.forEach(e => window.removeEventListener(e, bump)); clearInterval(t) }
+  }, [user])
 
   if (user === undefined) return <p className="state">Memuat...</p>
   if (!user) return <Login onDone={setUser} />
