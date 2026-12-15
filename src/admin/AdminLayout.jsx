@@ -7,7 +7,6 @@ import { Logo } from '../components/Bits.jsx'
 const TABS = [
   { to: '/admin', label: 'Ringkasan', end: true },
   { to: '/admin/paket', label: 'Paket umrah' },
-  { to: '/admin/kurma', label: 'Kurma' },
   { to: '/admin/pemesanan', label: 'Pemesanan' },
   { to: '/admin/pengaturan', label: 'Pengaturan' }
 ]
@@ -27,7 +26,7 @@ function Login({ onDone }) {
     <div className="login">
       <form onSubmit={submit} className="login-card">
         <span className="brand-mark"><Logo size={40} /></span>
-        <h1>Masuk panel admin</h1>
+        <h1>Masuk panel operasional</h1>
         {api.mode === 'demo' && <p className="notice">Mode demo: data hanya tersimpan di browser ini. Email dan kata sandi sudah terisi.</p>}
         <label className="field"><span>Email</span><input type="email" value={email} onChange={e => setEmail(e.target.value)} autoComplete="username" required /></label>
         <label className="field"><span>Kata sandi</span><input type="password" value={password} onChange={e => setPassword(e.target.value)} autoComplete="current-password" required /></label>
@@ -52,7 +51,7 @@ export default function AdminLayout() {
       <header className="admin-head">
         <div className="wrap admin-row">
           <Link to="/admin" className="brand"><span className="brand-mark"><Logo size={30} /></span><span className="brand-name">{settings.brand_name}<small> Panel operasional</small></span></Link>
-          <nav className="admin-nav" aria-label="Panel admin">
+          <nav className="admin-nav" aria-label="Panel operasional">
             {TABS.map(t => <NavLink key={t.to} to={t.to} end={t.end}>{t.label}</NavLink>)}
           </nav>
           <div className="admin-user">

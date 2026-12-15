@@ -1,0 +1,67 @@
+/* Tema biru muda — dimuat setelah styles.css. Warna utama ada di variabel :root. */
+:root{
+  --paper:#eef6fc;--paper-2:#dcebf7;--ink:#0c2037;--ink-2:#4b6279;--line:#c3d8ea;
+  --green:#0b5ea8;--green-2:#083b6b;--green-3:#dcecfa;--sand:#e4eff9;
+  --serif:'Fraunces',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+body{font-size:16.5px;background:var(--paper)}
+h1,h2,h3{font-variation-settings:'opsz' 96}
+.btn{border-radius:8px}
+.btn-quiet{border-color:#9dbddb;color:var(--green-2)}.btn-quiet:hover:not(:disabled){border-color:var(--green);background:#fff}
+
+/* Navbar menempel di atas, mengecil dan bernaungan saat halaman digulir */
+.site-head{background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+.site-head .head-row{transition:min-height .3s}
+.site-head.is-scrolled{box-shadow:0 8px 24px -12px rgba(8,59,107,.28)}
+.site-head.is-scrolled .head-row{min-height:56px}
+.brand-name{font-family:var(--serif);color:var(--green-2)}
+.nav a:not(.btn){position:relative;box-shadow:none!important}
+.nav a:not(.btn)::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav a:not(.btn):hover::after,.nav a.active:not(.btn)::after{transform:scaleX(1)}
+
+/* Hero terang */
+.hero{background:#dcecf8;color:var(--ink);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:30px;height:2px;opacity:.35;background:repeating-linear-gradient(90deg,var(--green) 0 10px,transparent 10px 22px);animation:route 4s linear infinite}
+@keyframes route{to{background-position:44px 0}}
+.hero-grid{padding:72px 0 96px;gap:48px;align-items:start}
+.eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 18px;font:600 .8rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--green)}
+.hero h1{color:var(--green-2);max-width:17ch;font-size:clamp(2.2rem,4.6vw,3.6rem)}
+.hero-lead{font-size:1.14rem;color:var(--ink-2);max-width:46ch;margin:0 0 28px}
+.hero-text>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.hero-text>:nth-child(2){animation-delay:.08s}.hero-text>:nth-child(3){animation-delay:.16s}.hero-text>:nth-child(4){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+
+/* Papan harga ala boarding pass */
+.board{position:relative;background:#fff;border-radius:14px;padding:22px 26px 18px;box-shadow:0 1px 0 rgba(8,59,107,.08),0 22px 40px -20px rgba(8,59,107,.35);animation:rise .9s .2s cubic-bezier(.2,.7,.2,1) both}
+.board-label{margin:0 0 6px;font:600 .78rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.board ol{list-style:none;margin:0;padding:0}
+.board li+li{border-top:1.5px dashed #bcd4e8}
+.board a{display:grid;grid-template-columns:1fr auto;column-gap:16px;padding:14px 0;text-decoration:none;color:inherit;transition:padding .25s}
+.board a:hover{padding-left:8px}.board a:hover .board-name{color:var(--green)}
+.board-name{font:600 1.2rem/1.2 var(--serif);color:var(--green-2);transition:color .2s}
+.board-meta{grid-column:1;font-size:.86rem;color:var(--ink-2)}
+.board strong{grid-row:1/3;grid-column:2;align-self:center;font:700 1.18rem/1 var(--serif);color:var(--green)}
+.board-foot{margin:6px 0 0;padding-top:12px;border-top:1.5px dashed #bcd4e8;font-size:.84rem;color:var(--ink-2)}
+
+/* Tiket */
+.ticket-wrap{filter:drop-shadow(0 1px 0 rgba(8,59,107,.08)) drop-shadow(0 14px 22px rgba(8,59,107,.13));transition:transform .3s cubic-bezier(.2,.7,.2,1);scroll-margin-top:88px}
+.ticket-wrap:hover{transform:translateY(-4px)}
+.ticket-stub{background:var(--green);border-right:2px dashed rgba(255,255,255,.6);color:#fff}
+.ticket-stub *{color:#fff}
+.ticket-side{background:#f6faff;border-left-color:#d6e5f2}
+.price strong{color:var(--green)}
+.section-tint{background:var(--paper-2)}
+.step-n{background:var(--green);color:#fff}
+.cta-band,.site-foot{background:var(--green-2)}
+
+/* Tombol WhatsApp melayang */
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:40;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--wa);color:#fff;box-shadow:0 10px 24px -8px rgba(0,0,0,.45);animation:ring 2.6s infinite}
+@keyframes ring{0%{box-shadow:0 10px 24px -8px rgba(0,0,0,.45),0 0 0 0 rgba(18,140,74,.5)}70%,100%{box-shadow:0 10px 24px -8px rgba(0,0,0,.45),0 0 0 16px rgba(18,140,74,0)}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media(max-width:860px){.hero-grid{padding:44px 0 72px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hero .hero-text p.hero-lead{color:var(--ink-2)}
+.hero .hero-text p.eyebrow{color:var(--green);font-size:.8rem;margin:0 0 18px}
+@media(min-width:861px){.ticket{grid-template-columns:var(--stub) minmax(0,1fr) 296px}}
+.ticket-actions .btn{white-space:nowrap}

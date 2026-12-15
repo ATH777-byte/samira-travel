@@ -32,7 +32,6 @@ export default function Dashboard() {
         <div><strong>{fresh.length}</strong><span>Pemesanan baru</span></div>
         <div><strong>{live.length}</strong><span>Paket akan berangkat</span></div>
         <div><strong>{seats}</strong><span>Kursi masih tersedia</span></div>
-        <div><strong>{products.filter(p => p.is_active).length}</strong><span>Kurma dijual</span></div>
       </div>
 
       {todo.length > 0 && (

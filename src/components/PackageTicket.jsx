@@ -18,7 +18,7 @@ export default function PackageTicket({ pkg, onOrder, compact = false }) {
   const d = dateParts(pkg.departure_date)
   const full = pkg.seats_left <= 0
   return (
-    <article className="ticket-wrap">
+    <article className="ticket-wrap" id={pkg.slug}>
       <div className={'ticket' + (compact ? ' is-compact' : '')}>
         <div className="ticket-stub" aria-label={`Berangkat ${d.day} ${d.month} ${d.year}`}>
           <span className="stub-month">{d.month}</span>

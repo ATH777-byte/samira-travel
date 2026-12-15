@@ -2,9 +2,9 @@
 
 Situs paket umrah dengan pemesanan lewat WhatsApp dan panel operasional untuk admin.
 
-- **Publik:** beranda, daftar paket (filter bulan dan harga), detail paket, oleh-oleh kurma, tentang, kontak.
+- **Publik:** beranda, daftar paket (filter bulan dan harga), detail paket, tentang, kontak.
 - **Pemesanan:** tombol "Pesan lewat WhatsApp" meminta nama, nomor telepon, dan jumlah jamaah, lalu membuka WhatsApp dengan pesan yang sudah terisi (nama paket, harga, nomor telepon, dan data paket: tanggal berangkat, durasi, kota, maskapai, hotel Makkah dan Madinah). Pesanan juga tercatat di panel admin.
-- **Panel admin (`/admin`):** ringkasan, kelola paket (termasuk kuota dan sisa kursi), kelola kurma (Majol, Sukari, Safari, Safawa, dst.), data pemesan dengan status, unduh CSV, dan pengaturan (nomor WhatsApp, alamat, nomor izin PPIU).
+- **Panel admin (`/admin`):** ringkasan, kelola paket (termasuk kuota dan sisa kursi), data pemesan dengan status, unduh CSV, dan pengaturan (nomor WhatsApp, alamat, nomor izin PPIU).
 - **Teknologi:** React + Vite, Supabase (database dan login), Vercel (hosting).
 
 ## Coba dulu tanpa database (mode demo)
@@ -58,3 +58,17 @@ supabase/            skema dan data contoh
 - Pesan WhatsApp dibuat di `src/lib/wa.js` (`packageMessage` dan `productMessage`). Ubah teksnya di sana bila ingin format lain.
 - Nomor telepon ditulis `0812...` otomatis diubah ke format `62812...` yang dibutuhkan WhatsApp.
 - Pembayaran sepenuhnya manual lewat WhatsApp. Belum ada pembayaran online.
+
+
+## Panel operasional (`/admin`)
+
+Tim operasional mengubah nama paket, harga, tanggal, hotel, maskapai, kuota, sisa kursi, fasilitas, dan rencana perjalanan lewat **Paket umrah**. Perubahan langsung tampil di web.
+Tambah anggota tim: buat user di *Authentication > Users*, lalu jalankan `supabase/jadikan-admin.sql` dengan email orang itu.
+Empat paket awal (Majol, Sukari, Safawi, Safara) ada di `supabase/data-contoh.sql`. **Harga dan hotel di sana hanya contoh**, ganti lewat panel.
+
+## Keamanan dan anti-spam
+
+- Jalankan `supabase/anti-spam.sql` sekali di SQL Editor: memvalidasi nama dan nomor HP, membatasi 3 pesanan per nomor dan 10 per jaringan setiap jam.
+- Formulir pemesanan punya kolom jebakan bot, jeda minimal, batas 5 pesanan per jam per perangkat, dan pembersihan input.
+- `vercel.json` memasang header keamanan (CSP, HSTS, anti-clickjacking). Workflow `Security Scan` menjalankan npm audit, pemindai secret, dan CodeQL tiap push.
+- Jangan pernah meng-commit file `.env`. Gunakan `.env.example` sebagai contoh.

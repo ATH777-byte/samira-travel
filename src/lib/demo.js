@@ -32,74 +32,17 @@ function seed() {
       ppiu_number: '',
       hours: 'Senin sampai Sabtu, 08.00 sampai 17.00 WIB'
     },
-    packages: [
-      {
-        id: id(), slug: 'umrah-reguler-9-hari', name: 'Umrah Reguler 9 Hari',
-        tagline: 'Jadwal padat ibadah dengan hotel dekat masjid.',
-        price: 31500000, duration_days: 9, departure_date: iso(48), departure_city: 'Jakarta',
-        airline: 'Saudia', hotel_makkah: 'Hotel bintang 4, sekitar 300 m dari Masjidil Haram',
-        hotel_madinah: 'Hotel bintang 4, sekitar 200 m dari Masjid Nabawi', quota: 45, seats_left: 18,
-        facilities: FAC,
-        itinerary: [
-          'Hari 1: Berkumpul di bandara, penerbangan ke Madinah.',
-          'Hari 2 sampai 4: Ibadah di Masjid Nabawi dan ziarah kota Madinah.',
-          'Hari 5: Perjalanan ke Makkah, miqat, lalu umrah.',
-          'Hari 6 sampai 8: Ibadah mandiri dan ziarah kota Makkah.',
-          'Hari 9: Tawaf wada, penerbangan pulang.'
-        ],
-        image_url: '', is_featured: true, is_active: true, created_at: now
-      },
-      {
-        id: id(), slug: 'umrah-plus-thaif-10-hari', name: 'Umrah Plus Thaif 10 Hari',
-        tagline: 'Satu hari tambahan untuk ziarah ke Thaif.',
-        price: 36900000, duration_days: 10, departure_date: iso(83), departure_city: 'Jakarta',
-        airline: 'Garuda Indonesia', hotel_makkah: 'Hotel bintang 4, sekitar 250 m dari Masjidil Haram',
-        hotel_madinah: 'Hotel bintang 4, sekitar 150 m dari Masjid Nabawi', quota: 40, seats_left: 9,
-        facilities: [...FAC, 'Ziarah Thaif'],
-        itinerary: [
-          'Hari 1: Penerbangan ke Madinah.',
-          'Hari 2 sampai 4: Ibadah dan ziarah di Madinah.',
-          'Hari 5: Ke Makkah, umrah.',
-          'Hari 6: Ziarah Thaif.',
-          'Hari 7 sampai 9: Ibadah di Makkah.',
-          'Hari 10: Tawaf wada dan pulang.'
-        ],
-        image_url: '', is_featured: true, is_active: true, created_at: now
-      },
-      {
-        id: id(), slug: 'umrah-keluarga-12-hari', name: 'Umrah Keluarga 12 Hari',
-        tagline: 'Ritme lebih santai untuk orang tua dan anak.',
-        price: 42500000, duration_days: 12, departure_date: iso(125), departure_city: 'Surabaya',
-        airline: 'Saudia', hotel_makkah: 'Hotel bintang 5, sekitar 150 m dari Masjidil Haram',
-        hotel_madinah: 'Hotel bintang 5, sekitar 100 m dari Masjid Nabawi', quota: 30, seats_left: 21,
-        facilities: [...FAC, 'Kursi roda untuk jamaah yang membutuhkan'],
-        itinerary: [
-          'Hari 1: Berkumpul di bandara Surabaya, penerbangan ke Jeddah.',
-          'Hari 2: Ke Makkah, umrah pertama.',
-          'Hari 3 sampai 6: Ibadah dan istirahat di Makkah.',
-          'Hari 7: Ke Madinah dengan kereta cepat.',
-          'Hari 8 sampai 11: Ibadah dan ziarah di Madinah.',
-          'Hari 12: Penerbangan pulang.'
-        ],
-        image_url: '', is_featured: true, is_active: true, created_at: now
-      },
-      {
-        id: id(), slug: 'umrah-ramadhan-15-hari', name: 'Umrah Ramadhan 15 Hari',
-        tagline: 'Menjalani sebagian Ramadhan di dua kota suci.',
-        price: 58000000, duration_days: 15, departure_date: iso(58), departure_city: 'Jakarta',
-        airline: 'Garuda Indonesia', hotel_makkah: 'Hotel bintang 5, sekitar 100 m dari Masjidil Haram',
-        hotel_madinah: 'Hotel bintang 5, sekitar 100 m dari Masjid Nabawi', quota: 35, seats_left: 4,
-        facilities: [...FAC, 'Paket berbuka dan sahur'],
-        itinerary: [
-          'Hari 1: Penerbangan ke Madinah.',
-          'Hari 2 sampai 6: Ibadah di Masjid Nabawi.',
-          'Hari 7: Ke Makkah, umrah.',
-          'Hari 8 sampai 14: Ibadah dan tarawih di Makkah.',
-          'Hari 15: Tawaf wada dan pulang.'
-        ],
-        image_url: '', is_featured: false, is_active: true, created_at: now
-      }
-    ],
+    packages: ((mk) => [
+      mk('majol', 'Paket Majol', 'Paket terlengkap dengan hotel paling dekat ke masjid.', 45900000, 12, 45, 'Hotel bintang 5, sekitar 100 m dari Masjidil Haram', 'Hotel bintang 5, sekitar 80 m dari Masjid Nabawi', 30, 11),
+      mk('sukari', 'Paket Sukari', 'Seimbang: hotel nyaman dan harga bersahabat.', 37900000, 10, 60, 'Hotel bintang 4, sekitar 250 m dari Masjidil Haram', 'Hotel bintang 4, sekitar 150 m dari Masjid Nabawi', 40, 17),
+      mk('safawi', 'Paket Safawi', 'Jadwal padat ibadah dengan hotel dekat masjid.', 33500000, 9, 75, 'Hotel bintang 4, sekitar 400 m dari Masjidil Haram', 'Hotel bintang 4, sekitar 250 m dari Masjid Nabawi', 45, 4),
+      mk('safara', 'Paket Safara', 'Pilihan hemat untuk berangkat dengan tenang.', 29900000, 9, 90, 'Hotel bintang 3, sekitar 600 m dari Masjidil Haram', 'Hotel bintang 3, sekitar 350 m dari Masjid Nabawi', 50, 33)
+    ])((slug, name, tagline, price, days, off, hm, hd, quota, left) => ({
+      id: id(), slug, name, tagline, price, duration_days: days, departure_date: iso(off), departure_city: 'Jakarta',
+      airline: 'Contoh maskapai', hotel_makkah: hm, hotel_madinah: hd, quota, seats_left: left, facilities: FAC,
+      itinerary: ['Hari 1: Berangkat dari Jakarta ke Madinah.', 'Hari 2 sampai 4: Ibadah dan ziarah di Madinah.', 'Hari 5: Ke Makkah, miqat, lalu umrah.', `Hari 6 sampai ${days - 1}: Ibadah dan ziarah di Makkah.`, `Hari ${days}: Tawaf wada dan pulang.`],
+      image_url: '', is_featured: true, is_active: true, created_at: now
+    })),
     products: [
       { id: id(), slug: 'kurma-majol', name: 'Kurma Majol', variety: 'Medjool',
         description: 'Buahnya besar dengan daging tebal dan lembut, manis seperti karamel.',

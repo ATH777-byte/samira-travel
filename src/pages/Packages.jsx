@@ -56,7 +56,7 @@ export default function Packages() {
           {rows.map(p => <PackageTicket key={p.id} pkg={p} onOrder={x => setOrder({ kind: 'package', item: x })} />)}
         </div>
       </div>
-      {order && <OrderModal kind={order.kind} item={order.item} onClose={() => setOrder(null)} />}
+      {order && <OrderModal item={order.item} onClose={() => setOrder(null)} />}
     </div>
   )
 }

@@ -3,16 +3,9 @@
 -- (atau lewati file ini dan isi sendiri dari panel admin).
 
 insert into public.packages (slug, name, tagline, price, duration_days, departure_date, departure_city, airline, hotel_makkah, hotel_madinah, quota, seats_left, facilities, itinerary, is_featured) values
-('umrah-reguler-9-hari', 'Umrah Reguler 9 Hari', 'Jadwal padat ibadah dengan hotel dekat masjid.', 31500000, 9, current_date + 60, 'Jakarta', 'Contoh maskapai',
- 'Hotel bintang 4, sekitar 300 m dari Masjidil Haram', 'Hotel bintang 4, sekitar 200 m dari Masjid Nabawi', 45, 45,
- array['Tiket pesawat pulang-pergi','Visa umrah','Hotel sesuai paket','Makan tiga kali sehari','Bus ber-AC selama di Arab Saudi','Pembimbing ibadah dari Indonesia','Perlengkapan umrah','Air zamzam 5 liter'],
- array['Hari 1: Berkumpul di bandara, penerbangan ke Madinah.','Hari 2 sampai 4: Ibadah di Masjid Nabawi dan ziarah kota Madinah.','Hari 5: Perjalanan ke Makkah, miqat, lalu umrah.','Hari 6 sampai 8: Ibadah mandiri dan ziarah kota Makkah.','Hari 9: Tawaf wada, penerbangan pulang.'],
- true)
+('majol',  'Paket Majol',  'Paket terlengkap dengan hotel paling dekat ke masjid.', 45900000, 12, current_date + 45, 'Jakarta', 'Contoh maskapai', 'Hotel bintang 5, sekitar 100 m dari Masjidil Haram', 'Hotel bintang 5, sekitar 80 m dari Masjid Nabawi', 30, 30, array['Tiket pesawat pulang-pergi','Visa umrah','Hotel sesuai paket','Makan tiga kali sehari','Bus ber-AC','Pembimbing ibadah','Perlengkapan umrah','Air zamzam 5 liter'], array['Hari 1: Berangkat dari Jakarta ke Madinah.','Hari 2 sampai 5: Ibadah dan ziarah di Madinah.','Hari 6: Ke Makkah, umrah.','Hari 7 sampai 11: Ibadah dan ziarah di Makkah.','Hari 12: Tawaf wada dan pulang.'], true),
+('sukari', 'Paket Sukari', 'Seimbang: hotel nyaman dan harga bersahabat.', 37900000, 10, current_date + 60, 'Jakarta', 'Contoh maskapai', 'Hotel bintang 4, sekitar 250 m dari Masjidil Haram', 'Hotel bintang 4, sekitar 150 m dari Masjid Nabawi', 40, 40, array['Tiket pesawat pulang-pergi','Visa umrah','Hotel sesuai paket','Makan tiga kali sehari','Bus ber-AC','Pembimbing ibadah','Perlengkapan umrah'], array['Hari 1: Berangkat ke Madinah.','Hari 2 sampai 4: Ibadah di Madinah.','Hari 5: Ke Makkah, umrah.','Hari 6 sampai 9: Ibadah di Makkah.','Hari 10: Tawaf wada dan pulang.'], true),
+('safawi', 'Paket Safawi', 'Jadwal padat ibadah dengan hotel dekat masjid.', 33500000, 9, current_date + 75, 'Jakarta', 'Contoh maskapai', 'Hotel bintang 4, sekitar 400 m dari Masjidil Haram', 'Hotel bintang 4, sekitar 250 m dari Masjid Nabawi', 45, 45, array['Tiket pesawat pulang-pergi','Visa umrah','Hotel sesuai paket','Makan tiga kali sehari','Bus ber-AC','Pembimbing ibadah','Perlengkapan umrah'], array['Hari 1: Berangkat ke Madinah.','Hari 2 sampai 4: Ibadah di Madinah.','Hari 5: Ke Makkah, umrah.','Hari 6 sampai 8: Ibadah di Makkah.','Hari 9: Tawaf wada dan pulang.'], true),
+('safara', 'Paket Safara', 'Pilihan hemat untuk berangkat dengan tenang.', 29900000, 9, current_date + 90, 'Jakarta', 'Contoh maskapai', 'Hotel bintang 3, sekitar 600 m dari Masjidil Haram', 'Hotel bintang 3, sekitar 350 m dari Masjid Nabawi', 50, 50, array['Tiket pesawat pulang-pergi','Visa umrah','Hotel sesuai paket','Makan tiga kali sehari','Bus ber-AC','Pembimbing ibadah'], array['Hari 1: Berangkat ke Madinah.','Hari 2 sampai 4: Ibadah di Madinah.','Hari 5: Ke Makkah, umrah.','Hari 6 sampai 8: Ibadah di Makkah.','Hari 9: Tawaf wada dan pulang.'], true)
 on conflict (slug) do nothing;
 
-insert into public.products (slug, name, variety, description, price_per_kg, stock_kg, sort_order) values
-('kurma-majol',  'Kurma Majol',  'Medjool', 'Buahnya besar dengan daging tebal dan lembut, manis seperti karamel.', 295000, 100, 1),
-('kurma-sukari', 'Kurma Sukari', 'Sukari',  'Lembut dan sedikit renyah, manisnya ringan. Cocok untuk dimakan sehari-hari.', 185000, 100, 2),
-('kurma-safari', 'Kurma Safari', 'Safari',  'Cokelat gelap, agak kenyal, dan manisnya tidak berlebihan. Enak untuk berbuka.', 120000, 100, 3),
-('kurma-safawa', 'Kurma Safawa', 'Safawi',  'Hitam pekat dengan tekstur padat dan rasa manis yang dalam. Dikenal dari Madinah.', 140000, 100, 4)
-on conflict (slug) do nothing;

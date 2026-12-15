@@ -11,18 +11,18 @@ export function normalizePhone(p) {
 export const waLink = (number, text) => `https://wa.me/${normalizePhone(number)}?text=${encodeURIComponent(text)}`
 
 export function packageMessage({ pkg, name, phone, pax }) {
+  const label = String(pkg.name).replace(/^paket\s+/i, '')
   return [
-    'Assalamualaikum Kak, saya mau memesan paket umrah.',
+    `Assalamualaikum kak, saya ${name} mau memesan paket ${label}.`,
     '',
-    `Nama: ${name}`,
-    `Nomor telepon: ${phone}`,
-    `Jumlah jamaah: ${pax} orang`,
+    'Biodata pemesan:',
+    `- Nama: ${name}`,
+    `- Nomor telepon: ${phone}`,
+    `- Jumlah jamaah: ${pax} orang`,
     '',
-    `Paket: ${pkg.name}`,
-    `Harga: ${rupiah(pkg.price)} per orang`,
-    `Perkiraan total: ${rupiah(pkg.price * pax)}`,
-    '',
-    'Data paket:',
+    `Biodata paket ${label}:`,
+    `- Harga: ${rupiah(pkg.price)} per orang`,
+    `- Perkiraan total: ${rupiah(pkg.price * pax)}`,
     `- Keberangkatan: ${dateLong(pkg.departure_date)}`,
     `- Durasi: ${pkg.duration_days} hari`,
     `- Berangkat dari: ${pkg.departure_city}`,
@@ -30,24 +30,14 @@ export function packageMessage({ pkg, name, phone, pax }) {
     `- Hotel Makkah: ${pkg.hotel_makkah}`,
     `- Hotel Madinah: ${pkg.hotel_madinah}`,
     '',
-    'Mohon info ketersediaan kursi dan cara pembayarannya. Terima kasih.'
+    'Mohon info ketersediaan kursi dan cara pembayarannya. Terima kasih kak.'
   ].join('\n')
 }
 
-export function productMessage({ product, name, phone, qty }) {
-  return [
-    'Assalamualaikum Kak, saya mau memesan kurma.',
-    '',
-    `Nama: ${name}`,
-    `Nomor telepon: ${phone}`,
-    '',
-    `Produk: ${product.name}`,
-    `Harga: ${rupiah(product.price_per_kg)} per kg`,
-    `Jumlah: ${qty} kg`,
-    `Perkiraan total: ${rupiah(product.price_per_kg * qty)}`,
-    '',
-    'Mohon info ketersediaan stok dan cara pembayarannya. Terima kasih.'
-  ].join('\n')
-}
+export const generalMessage = () => 'Assalamualaikum kak, saya ingin bertanya tentang paket umrah.'
 
-export const generalMessage = () => 'Assalamualaikum Kak, saya ingin bertanya tentang paket umrah.'
+// 628123456789 -> +62 812-3456-789
+export function displayPhone(p) {
+  const d = normalizePhone(p)
+  return d ? `+${d.slice(0, 2)} ${d.slice(2, 5)}-${d.slice(5, 9)}-${d.slice(9)}`.replace(/-$/, '') : ''
+}

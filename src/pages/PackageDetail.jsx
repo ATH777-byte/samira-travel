@@ -69,7 +69,7 @@ export default function PackageDetail() {
           </aside>
         </div>
       </div>
-      {order && <OrderModal kind="package" item={p} onClose={() => setOrder(false)} />}
+      {order && <OrderModal item={p} onClose={() => setOrder(false)} />}
     </div>
   )
 }
